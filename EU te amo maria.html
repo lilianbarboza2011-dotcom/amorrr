@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minha Declaração Para Você</title>
+    <style>
+        body {
+            background-color: #ffc0cb; 
+            background-image: url("fofo.jpeg");
+            background-size: 150px 150px;
+            background-repeat: repeat;
+            background-blend-mode: overlay; 
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden; /* Evita rolagem pro lado */
+        }
+
+        .container-geral {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            max-width: 1200px;
+            gap: 20px;
+            margin-top: 10px;
+        }
+
+        .coluna {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            flex-shrink: 0; /* Impede que as fotos diminuam */
+        }
+
+        .polaroid {
+            background: white;
+            padding: 8px;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+            border-radius: 5px;
+            transition: transform 0.3s;
+        }
+
+        .polaroid img {
+            width: 140px; /* Reduzi um pouco para caber tudo melhor */
+            height: 180px;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Caixa de Texto com Rolagem */
+        .declaracao-box {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 25px;
+            border-radius: 20px;
+            color: #d63384;
+            font-size: 1rem;
+            width: 100%;
+            max-width: 500px;
+            height: 450px; /* Altura fixa para o texto */
+            overflow-y: auto; /* Cria a barra de rolagem se o texto for grande */
+            border: 3px dashed #ff69b4;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            line-height: 1.6;
+            text-align: center;
+        }
+
+        /* Estilizando a barrinha de rolagem pra ficar bonitinha */
+        .declaracao-box::-webkit-scrollbar {
+            width: 8px;
+        }
+        .declaracao-box::-webkit-scrollbar-thumb {
+            background: #ff69b4;
+            border-radius: 10px;
+        }
+
+        .declaracao-box h2 {
+            margin-top: 0;
+            color: #ff1493;
+            -webkit-text-stroke: 0.5px black;
+            position: sticky; /* O título fica parado no topo */
+            top: 0;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 10px;
+        }
+
+        /* Inclinações das fotos */
+        .esq-1 { transform: rotate(-8deg); }
+        .esq-2 { transform: rotate(5deg); }
+        .dir-1 { transform: rotate(8deg); }
+        .dir-2 { transform: rotate(-5deg); }
+
+        .polaroid:hover {
+            transform: scale(1.1) rotate(0deg);
+            z-index: 10;
+        }
+
+        .btn-voltar {
+            margin-top: 30px;
+            text-decoration: none;
+            color: white;
+            background: #ff69b4;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        /* Ajuste para telas menores */
+        @media (max-width: 850px) {
+            .container-geral {
+                flex-direction: column;
+            }
+            .coluna {
+                flex-direction: row;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container-geral">
+        <div class="coluna">
+            <div class="polaroid esq-1"><img src="baixados (54).jpeg"></div>
+            <div class="polaroid esq-2"><img src="baixados (60).jpeg"></div>
+        </div>
+
+        <div class="declaracao-box">
+            <h2>'Para o amor da minha vida'
+                (o texto é grande viu amor kk) </h2>
+            <p>Amor, eu estou fazendo isso tudo bem meloso para você kk, mas eu estou fazendo desde as 11h isso para você. Só queria dizer que eu te amo muito, muito, muito mesmo! Você é a mulher da minha vida, o amor da minha vida, a mulher com quem eu quero casar e ter filhos.</p>
+            <p>A gente está quase fazendo um ano de namoro e eu não me arrependo de nada. Com você eu sou mais feliz, uma pessoa melhor. Você me faz sentir a mulher mais feliz e sortuda desse mundo. Eu tenho sorte de ter você na minha vida, você é uma pessoa incrível (grossa às vezes e mal-humorada kkkk, brincadeira amor, leva para o coração não, viu?).</p>
+            <p>A gente já passou por fases altas e baixas, mas em nenhuma delas eu pensei em desistir de você ou da gente. Muito pelo contrário: eu não desisti, eu continuei com você tentando ser alguém melhor para você, alguém capaz de te fazer feliz.</p>
+            <p>Eu espero que eu esteja conseguindo, porque eu quero passar o resto da minha vida com você, não quero mais ninguém, só você. Porque você é quem eu amo, quem está comigo quando eu preciso, cuida e se importa comigo. É você quem me dá forças para levantar. Você é um anjo na minha vida, amor, eu sou muito grata por ter você comigo.</p>
+            <p>Eu te amo e podem passar anos, isso nunca vai mudar. Eu escolhi amar você pelo resto da minha vida, até o meu último suspiro. Eu quero amanhã ou sexta-feira tirar foto com você e te assumir, para as pessoas verem o quanto eu amo você, que eu sou sua e que eu tenho dona.</p>
+            <p>As músicas que eu dediquei estão todas com link; dediquei porque sempre que eu as escuto, eu lembro de você. Vi que eu coloquei o Homem-Aranha e a Hello Kitty kk, sempre que olho para eles eu lembro da gente amor. Eu te amo muito, muito, muito! Beijos!</p>
+        </div>
+
+        <div class="coluna">
+            <div class="polaroid dir-1"><img src="22.jpeg"></div>
+            <div class="polaroid dir-2"><img src="fofo.jpeg"></div>
+        </div>
+    </div>
+
+    <a href="pagina3.html" class="btn-voltar">← Voltar para ver as músicasss</a>
+
+</body>
+</html>

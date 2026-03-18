@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulário do Amor</title>
+
+    <style>
+        body {
+            /* Fundo Rosa com a imagem 2H.jpeg se repetindo */
+            background-color: #ffc0cb; /* Cor Rosa Claro */
+            background-image: url("2H.jpeg");
+            
+            /* Tamanho menor para a imagem se repetir mais vezes */
+            background-size: 150px 100px; 
+            
+            /* Faz a imagem se repetir horizontalmente e verticalmente */
+            background-repeat: repeat;
+            
+            /* Mistura a imagem com a cor de fundo para dar o tom rosa */
+            background-blend-mode: multiply; 
+            
+            background-position: center;
+            background-attachment: fixed;
+
+            color: rgb(178, 0, 104);
+            font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        /* Container para os campos ficarem organizados */
+        .form-container {
+            background-color: rgba(255, 255, 255, 0.9); /* Fundo branco mais opaco para contraste */
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2); /* Sombra mais forte */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 90%;
+            max-width: 400px;
+        }
+
+        input {
+            margin: 8px;
+            padding: 12px;
+            width: 85%; /* Um pouco mais largo */
+            border-radius: 10px;
+            border: 2px solid #ff1493; /* Rosa mais forte na borda */
+            font-family: Arial, sans-serif; /* Fonte legível para digitar */
+            font-size: 1rem;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #d63384;
+            box-shadow: 0 0 5px rgba(214, 51, 132, 0.5);
+        }
+
+        button {
+            background-color: rgb(255, 0, 149);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 30px;
+            margin-top: 20px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: bold;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(255, 0, 149, 0.4);
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            background-color: #ff1493;
+        }
+
+        .titulo {
+            color: #fff; /* Branco para destacar no contorno */
+            background-color: rgba(255, 20, 147, 0.7); /* Fundo rosa no título */
+            padding: 10px 15px;
+            border-radius: 20px;
+            font-size: 20px;
+            text-align: center;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        #resultado {
+            color: rgb(251, 109, 133);
+            font-size: 20px;
+            text-align: center;
+            margin-top: 25px;
+            min-height: 40px; /* Espaço garantido para a mensagem */
+            line-height: 1.4;
+        }
+
+        /* Botão Continuar com estilo verde de sucesso */
+        #continuar {
+            background-color: #ff006f; 
+            margin-top: 25px;
+            box-shadow: 0 5px 15px rgba(255, 25, 144, 0.4);
+        }
+
+        #continuar:hover {
+            background-color: #ff0084;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="form-container">
+    <h2 class="titulo">Preencha o formulário amorrr</h2>
+
+    <input type="text" id="nome" placeholder="Seu Nome">
+    <input type="text" id="sobrenome" placeholder="Seu Sobrenome">
+    <input type="number" id="idade" placeholder="Sua Idade">
+     <input type="text" id="namoro" placeholder="Com quem você namora?">
+    <input type="number" id="beleza" placeholder="o quanto você se acha linda">
+
+    <button onclick="verificar()">Enviar Minhas Respostas</button>
+
+    <h3 id="resultado"></h3>
+
+    <button id="continuar" style="display:none;" onclick="irPagina()">
+        'Continuar para maisss amorr'
+    </button>
+</div>
+
+<script>
+function verificar() {
+    // Pegando os valores, removendo espaços e convertendo para minúsculas
+    let namoro = document.getElementById("namoro").value.trim().toLowerCase();
+    let belezaInput = document.getElementById("beleza").value;
+    
+    // Verificando se o campo beleza foi preenchido
+    if (belezaInput === "") {
+        document.getElementById("resultado").innerText = "Preenche aí vidaaa";
+        return;
+    }
+    
+    let beleza = parseInt(belezaInput);
+    let resultado = document.getElementById("resultado");
+    let botao = document.getElementById("continuar");
+
+    // Limpa o botão antes de verificar novamente
+    botao.style.display = "none";
+
+    // Lógica do nome (ajuste conforme quem estiver preenchendo)
+    // Se o site for para ELA preencher, aqui deve ir o SEU nome.
+    // Coloquei "lilian" como estava, mas mude se for o caso!
+    if (namoro !== "lilian") {
+        resultado.innerText = "tem outraaaa? 🤨 Tente de novo!";
+        return;
+    }
+
+    // Lógica da beleza com mensagens fofas
+    if (beleza > 1000) {
+        resultado.innerHTML = "Isso aí meu amor,A mulher mais linda do mundooo";
+        botao.style.display = "block";
+    } 
+    else if (beleza >= 10) {
+        resultado.innerText = "Quase vida kk, pra mim sua beleza é mais de 100000!";
+        botao.style.display = "block";
+    } 
+    else {
+        resultado.innerText = "Tá doida vida? Você é 1000000 de lindaaa";
+        botao.style.display = "block";
+    }
+}
+
+function irPagina() {
+    // Redireciona para a próxima página
+    window.location.href = "pagina3.html";
+}
+</script>
+
+</body>
+</html>
